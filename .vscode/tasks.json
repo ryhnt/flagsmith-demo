@@ -1,0 +1,14 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      // Üç servisi tek seferde derler. Run and Debug'daki "Commerce (3 servis)" bunu önce çalıştırır.
+      "label": "build",
+      "type": "process",
+      "command": "${userHome}/.dotnet/dotnet",
+      "args": ["build", "${workspaceFolder}/Commerce.sln", "/property:GenerateFullPaths=true", "/consoleloggerparameters:NoSummary"],
+      "problemMatcher": "$msCompile",
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

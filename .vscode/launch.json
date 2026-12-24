@@ -1,0 +1,62 @@
+{
+  "version": "0.2.0",
+  // Run and Debug (Cmd+Shift+D) → "Commerce (3 servis)" → F5
+  // Ortam değişkenleri (.env) her servise envFile ile verilir; Flagsmith anahtarı Secret Manager'dan okunur.
+  "configurations": [
+    {
+      "name": "OrderService (5001)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/OrderService/bin/Debug/net10.0/OrderService.dll",
+      "cwd": "${workspaceFolder}/src/OrderService",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "ASPNETCORE_URLS": "http://localhost:5001",
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ROOT": "${userHome}/.dotnet"
+      },
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "Now listening on:\\s+(https?://\\S+)"
+      },
+      "console": "internalConsole"
+    },
+    {
+      "name": "PaymentService (5002)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/PaymentService/bin/Debug/net10.0/PaymentService.dll",
+      "cwd": "${workspaceFolder}/src/PaymentService",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "ASPNETCORE_URLS": "http://localhost:5002",
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ROOT": "${userHome}/.dotnet"
+      },
+      "console": "internalConsole"
+    },
+    {
+      "name": "BillingService (5003)",
+      "type": "coreclr",
+      "request": "launch",
+      "program": "${workspaceFolder}/src/BillingService/bin/Debug/net10.0/BillingService.dll",
+      "cwd": "${workspaceFolder}/src/BillingService",
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "ASPNETCORE_URLS": "http://localhost:5003",
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "DOTNET_ROOT": "${userHome}/.dotnet"
+      },
+      "console": "internalConsole"
+    }
+  ],
+  "compounds": [
+    {
+      // Üçünü birlikte başlatır; birini durdurunca hepsi durur.
+      "name": "Commerce (3 servis)",
+      "configurations": ["PaymentService (5002)", "BillingService (5003)", "OrderService (5001)"],
+      "preLaunchTask": "build",
+      "stopAll": true
+    }
+  ]
+}

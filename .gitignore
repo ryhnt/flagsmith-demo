@@ -1,0 +1,14 @@
+# Derleme çıktıları
+bin/
+obj/
+
+# Gizli bilgiler: anahtarlar, parolalar, veritabanı yedekleri
+.env
+.env.*
+!.env.example
+backups/
+
+# İşletim sistemi / editör
+.DS_Store
+.vs/
+*.user

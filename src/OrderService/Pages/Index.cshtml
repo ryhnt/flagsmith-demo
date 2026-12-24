@@ -1,0 +1,80 @@
+@page
+@* Üstte: flag özetleri ve müşteri önizlemesi. Altta: query store'daki siparişler.
+   Tabloları wwwroot/js/dashboard.js doldurur; flag kararları her zaman sunucuda verilir. *@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feature Flags Dashboard</title>
+<link rel="stylesheet" href="~/css/dashboard.css" asp-append-version="true">
+</head>
+<body>
+<div class="page">
+
+<header>
+  <div>
+    <h1>Feature Flags Dashboard</h1>
+    <p class="lead">Flagsmith panelinde bir flag'i değiştirin; birkaç saniye içinde burada görünür. Değişen hücreler kısa bir süre vurgulanır. Eski checkout'ta 30 ₺ kargo eklenir, yenisinde kargo ücretsiz.</p>
+  </div>
+  <div class="live" id="live"><span class="dot"></span><span id="status">Bağlanıyor…</span></div>
+</header>
+
+<div class="flow">
+  <div class="node"><b>OrderService</b><span>:5001 · bu sayfa</span></div>
+  <div class="arrow">→</div>
+  <div class="targets">
+    <div class="node" id="node-payment"><b>PaymentService</b><span id="node-payment-count">:5002</span></div>
+    <div class="node" id="node-billing"><b>BillingService</b><span id="node-billing-count">:5003</span></div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card"><div class="key">order.new-checkout</div><div class="label">Yeni checkout · ücretsiz kargo</div><div class="value" id="v-checkout">–</div><div class="bar"><i id="b-checkout"></i></div></div>
+  <div class="card"><div class="key">order.use-billing-service</div><div class="label">BillingService'e giden</div><div class="value" id="v-billing">–</div><div class="bar"><i id="b-billing"></i></div></div>
+  <div class="card"><div class="key">payment.new-provider</div><div class="label">NewPay kullanan</div><div class="value" id="v-newpay">–</div><div class="bar"><i id="b-newpay"></i></div></div>
+  <div class="card config"><div class="key">payment.commission-rate</div><div class="label">Ortalama komisyon</div><div class="value" id="v-rate">–</div><div class="bar"><i id="b-rate"></i></div></div>
+</div>
+
+<section>
+  <div class="section-head">
+    <div><h2>Müşteri önizlemesi</h2><div class="hint">GetCheckoutPreviewQuery · hiçbir şey yazmaz · 2 sn'de bir yenilenir</div></div>
+    <label class="amount">Ürün tutarı <input id="amount" type="number" min="1" value="100"> ₺</label>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr>
+        <th>Müşteri</th><th>Plan</th>
+        <th>Checkout<br><code>order.new-checkout</code></th>
+        <th>Kargo</th>
+        <th>Ödenecek</th>
+        <th>Ödeme servisi<br><code>order.use-billing-service</code></th>
+        <th>Sağlayıcı<br><code>payment.new-provider</code></th>
+        <th>Komisyon<br><code>payment.commission-rate</code></th>
+        <th></th>
+      </tr></thead>
+      <tbody id="preview-rows"><tr><td colspan="9" class="empty">Yükleniyor…</td></tr></tbody>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div><h2>Siparişler</h2><div class="hint">Her sipariş, verildiği andaki flag kararlarını saklar</div></div>
+    <span class="hint" id="order-count"></span>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Saat</th><th>Müşteri</th><th>Ürün tutarı</th><th>Checkout</th><th>Kargo</th><th>Toplam</th><th>Ödeme servisi</th><th>Sağlayıcı</th><th>Komisyon</th></tr></thead>
+      <tbody id="order-rows"><tr><td colspan="9" class="empty">Henüz sipariş yok. Yukarıdan bir müşteri için "Sipariş ver"e basın.</td></tr></tbody>
+    </table>
+  </div>
+  <div class="pipeline">PlaceOrderCommand → command store → OrderPlacedEvent → projection → query store → GetOrdersQuery</div>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="~/js/dashboard.js" asp-append-version="true"></script>
+</body>
+</html>
