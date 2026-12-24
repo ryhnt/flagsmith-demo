@@ -1,4 +1,4 @@
-# Commerce: Feature Flags with Flagsmith
+# Progressive Feature Flags with Flagsmith: .NET Payment Microservices
 
 .NET 10 ile yazılmış, feature flag'lerin mikroservislerde nasıl kullanıldığını gösteren örnek proje. Flag'ler kendi bilgisayarınızda çalışan [Flagsmith](https://www.flagsmith.com/) ile yönetilir.
 
